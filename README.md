@@ -96,7 +96,7 @@ Jedes Spiel ist eigenständig, nur `beschreibung.css` ist gemeinsam. In allen gi
 - `config.js` enthält die Zahlen fürs Balancing.
 - `texts.js` enthält die Texte.
 - `game.js` steuert den Ablauf, in Spiel 1 und 2 übernimmt `ui.js` die Anzeige.
-- `BESCHREIBUNG.txt` enthält den Text, der am Computer unter dem Spiel steht (noch nicht bei Spiel 5).
+- `BESCHREIBUNG.txt` enthält den Text, der am Computer unter dem Spiel steht.
 
 Spiel 1 hat zusätzlich `map.js` (Positionen), `entities.js` (Verhalten der Figuren), `figures.js` und `scenery.js` (Grafik) sowie `chat.js` (Verlauf der Bemerkungen). Spiel 3, 4 und 5 haben eigene Fassungen von `figures.js`, `scenery.js` und `chat.js`, in Spiel 4 baut `course.js` die Strecke. In Spiel 5 zeichnet `items.js` die gesammelten Dinge, und `critique.js` schreibt die Expertenkritiken.
 
