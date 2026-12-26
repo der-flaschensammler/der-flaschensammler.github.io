@@ -140,6 +140,7 @@ function pickUpBottles() {
   game.bottleSpots = game.bottleSpots.filter((b) => {
     if (dist(b, game.player) > CONFIG.reach) return true;
     game.bottles++;
+    playSound("bottle");
     game.last.bottles = game.time;
     return false;
   });
@@ -183,6 +184,7 @@ function updatePause(counter, state, dt) {
   }
   if (state.nextPause <= 0) {
     state.pause = c.length;
+    playSound("shutter");
     state.disturb = 0;
   }
 }
@@ -195,6 +197,7 @@ function disturb(counter, state) {
   state.shake = 0.5;
   game.push = c.push.time;
   game.stats.disturbed++;
+  playSound("wrong");
   react("disturbed");
   // So tief, dass die Figur nach dem Wegschieben darüber steht
   clerkSays(TEXTS.clerks[counter.id].disturbed, counter, -85 - c.push.speed * c.push.time);
@@ -262,6 +265,7 @@ function expire(id) {
   delete game.validity[id];
   game.papers.delete(id);
   game.stats.expired++;
+  playSound("lost");
   Object.assign(game.counters[i], {
     done: false, renewed: true, known: true, inside: false, stamp: 0, steps: CONFIG.paper.keptSteps, nextPause: rand(...CONFIG.pause.open),
   });
@@ -276,6 +280,7 @@ function finish(counter, state, text) {
   state.asked = true;
   game.sinceProgress = 0;
   game.papers.add(counter.id);
+  playSound("stamp");
   delete game.validity[game.needs[counter.id]]; // eingelöst
   const next = CONFIG.counters.findIndex((c) => game.needs[c.id] === counter.id);
   if (!game.counters[next].done) game.validity[counter.id] = CONFIG.paper.valid;
@@ -292,6 +297,7 @@ function updateHelper(dt) {
     helper.ask = dist(c.home, player) <= c.reach ? helper.ask + dt : 0;
     if (helper.ask < c.askTime) return;
     Object.assign(helper, { state: "with", ask: 0, left: c.stay });
+    playSound("chime");
     game.sinceProgress = 0;
     helperSays(TEXTS.helperComes, 95);
     game.nextTip = game.time + CONFIG.tips.alongEvery;
@@ -416,6 +422,7 @@ function endGame() {
   touchLayer.hidden = true;
   const t = TEXTS.end;
   const won = game.papers.size === CONFIG.counters.length;
+  playSound(won ? "won" : "lost");
   const { heading, lines } = won ? t.won : t.lost;
   const euro = (game.bottles * CONFIG.deposit).toFixed(2).replace(".", ",");
   showCard({

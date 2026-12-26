@@ -69,6 +69,10 @@ Dauer: etwa 2 bis 3 Minuten
 | Aufhängen, verschieben | mit der Maus ziehen |
 | Drehen | Ding im Bild anklicken |
 
+## Ton
+
+Alle Spiele haben Geräusche. Mit dem Knopf unter dem Spielfeld oder der Taste M schaltet man sie aus und ein. Die Wahl gilt für alle Spiele und bleibt gespeichert.
+
 ## Starten
 
 `index.html` im Browser öffnen. Es gibt keine Abhängigkeiten und keinen Build-Schritt.
@@ -89,9 +93,10 @@ spiel3/                 Nicht zuständig (Canvas)
 spiel4/                 Nach dem Stadtfest (Canvas)
 spiel5/                 Kunst oder weg? (Canvas)
 beschreibung.css        Beschreibung unter den Spielen
+sound.js, sound.css     Geräusche und Ton-Schalter
 ```
 
-Jedes Spiel ist eigenständig, nur `beschreibung.css` ist gemeinsam. In allen gilt:
+Jedes Spiel ist eigenständig, nur `beschreibung.css`, `sound.js` und `sound.css` sind gemeinsam. Die Geräusche erzeugt `sound.js` direkt im Browser, es gibt keine Tondateien. In allen gilt:
 
 - `config.js` enthält die Zahlen fürs Balancing.
 - `texts.js` enthält die Texte.

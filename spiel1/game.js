@@ -132,6 +132,7 @@ function enterEvening() {
   game.floats = [];
   keys.clear();
   releaseStick();
+  playSound("bell");
   if (game.day === CONFIG.days) showRentDue(game, enterSummary);
   else showEvening(game, endDay);
 }
@@ -148,6 +149,7 @@ function endDay({ food, meds }) {
 
 function enterSummary() {
   state = "summary";
+  playSound(game.money >= CONFIG.rent ? "won" : "lost");
   showSummary(game, () => {
     game = createGame();
     enterMorning();
@@ -237,6 +239,7 @@ function pickUpBeside(bin) {
   if (game.bottles >= CONFIG.carryLimit) return addFloat(game, TEXTS.bagFull, game.player);
   bin.beside = false;
   game.bottles++;
+  playSound("bottle");
   addFloat(game, TEXTS.beside, bin);
 }
 
@@ -244,6 +247,7 @@ function finishSearch(bin) {
   game.stats.binsSearched++;
   const taken = Math.min(bin.items, CONFIG.carryLimit - game.bottles);
   game.bottles += taken;
+  playSound(taken ? "bottle" : "empty");
   addFloat(game, taken ? fill(TEXTS.found, { n: taken }) : TEXTS.empty, bin);
   if (taken < bin.items) bin.items -= taken; // Rest bleibt liegen, die Tasche ist voll
   else markSearched(bin);
@@ -267,8 +271,11 @@ function depositBottle() {
   game.itemsInserted++;
   const { receipt } = game.machine;
   receipt.done++;
-  if (game.itemsInserted % CONFIG.machine.rejectEvery === 0) addFloat(game, TEXTS.rejected, MAP.machine);
-  else {
+  if (game.itemsInserted % CONFIG.machine.rejectEvery === 0) {
+    playSound("wrong");
+    addFloat(game, TEXTS.rejected, MAP.machine);
+  } else {
+    playSound("deposit");
     earn(CONFIG.deposit);
     game.stats.earned += CONFIG.deposit;
     receipt.earned += CONFIG.deposit;
@@ -300,6 +307,10 @@ function earn(amount) {
 function updateAction(dt) {
   const a = game.action;
   a.time += dt;
+  if (a.type === "search" && a.time >= (a.nextSound ?? 0)) {
+    a.nextSound = a.time + 0.35;
+    playSound("search");
+  }
   if (a.type === "search" && a.time >= a.total) {
     game.action = null;
     finishSearch(a.bin);
@@ -311,6 +322,7 @@ function updateAction(dt) {
     depositBottle();
     if (--a.left <= 0) {
       game.action = null;
+      if (game.machine.receipt.earned) playSound("coin");
       maybeCoffee();
     }
   }

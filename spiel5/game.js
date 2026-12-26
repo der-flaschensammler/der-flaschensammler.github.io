@@ -98,6 +98,7 @@ function hang(item, x, y) {
   const margin = 18;
   item.x = clamp(x - F.x, margin, F.w - margin);
   item.y = clamp(y - F.y, margin, F.h - margin);
+  playSound(isNew ? "hammer" : "tap");
   if (!isNew) return;
   item.art = ++game.hung;      // Reihenfolge, die neuesten liegen oben
   item.turn = rand(-0.35, 0.35);
@@ -108,6 +109,7 @@ function hang(item, x, y) {
 
   if (after.complete && !game.wasComplete) {
     game.wasComplete = true;
+    playSound("chime");
     game.visits = [];          // jetzt soll niemand mehr stören
     return say("owner", TEXTS.owner.complete);
   }
@@ -126,6 +128,7 @@ function hang(item, x, y) {
 
 function takeDown(item) {
   item.art = false;
+  playSound("tap");
   item.turn = 0;
 }
 
@@ -144,6 +147,7 @@ function callCleaner({ verdicts }) {
   const takeWrong = !fitting.length || (wrong.length > 0 && Math.random() < CONFIG.wrongPickChance);
   game.cleaner = { item: pick(takeWrong ? wrong : fitting), x: -40, wrong: takeWrong };
   game.drag = null;
+  playSound("sweep");
   say("cleaner", TEXTS.cleaner.ask);
   return true;
 }
@@ -157,6 +161,7 @@ function answerCleaner(keep) {
   if (!keep) {
     takeDown(item);
     item.lost = true;
+    playSound("deposit");
   }
   const right = keep !== wrong;
   game.bonus += right ? CONFIG.value.cleanerBonus : -CONFIG.value.cleanerBonus;
@@ -226,6 +231,7 @@ function landGuest() {
   const { guest } = game;
   if (!guest || guest.landed) return;
   guest.landed = true;
+  playSound(guest.thing.kind === "glass" ? "bottle" : "tap");
   const { thing } = guest;
   thing.gain = Math.max(10, Math.round((rate(game).value * CONFIG.guests.gain[thing.kind]) / 10) * 10);
   game.added.push(thing);
@@ -239,6 +245,7 @@ function openShow() {
   const t = TEXTS.themes[game.themeId];
   const good = r.goals.filter((goal) => goal.done).length >= 2;
   game.state = "show";
+  playSound("bell");
   game.drag = game.hover = null;
   // Die Gäste kommen irgendwann dazwischen, aber nicht gleich als Erste
   const program = matchingComments(r, good);
@@ -275,16 +282,20 @@ function nextStep() {
       game.bid = Math.max(1, Math.round((value * CONFIG.bids[game.step]) / 10) * 10);
       if (game.step === CONFIG.bids.length - 1) game.bid = value;
       game.wait = CONFIG.bidTime;
+      playSound("tap");
       return;
     }
     if (complete && !game.doubled) {
       game.doubled = true;
+      playSound("won");
       game.bid = price;
       say("owner", TEXTS.owner.double);
       game.wait = CONFIG.commentTime;
       return;
     }
     game.state = "sold";
+    playSound("gavel");
+    playSound("applause");
     game.wait = CONFIG.soldTime;
     return;
   }
@@ -508,8 +519,10 @@ function drop() {
   const { item } = drag;
   if (!drag.moved) {
     // Klick: Ein Ding im Bild dreht sich, eines aus der Kiste hängt sich selbst auf.
-    if (item.art) item.turn += Math.PI / 4;
-    else hang(item, F.x + rand(60, F.w - 60), F.y + rand(60, F.h - 60));
+    if (item.art) {
+      item.turn += Math.PI / 4;
+      playSound("tap");
+    } else hang(item, F.x + rand(60, F.w - 60), F.y + rand(60, F.h - 60));
     return;
   }
   const x = drag.x + drag.dx;

@@ -75,6 +75,8 @@ function decide(approved) {
   const rule = brokenRule(file, chapter.rules);
   const correct = approved === (rule < 0);
   shift.decision = { approved, correct, rule };
+  playSound("stamp");
+  if (!correct) playSound("wrong");
   shift.wait = correct ? CONFIG.stampTime : CONFIG.errorTime;
   if (correct) {
     shift.own++;
@@ -88,6 +90,7 @@ function decide(approved) {
 function toggleStanding() {
   if (!shift || !shift.chapter.pain || shift.locked > 0) return;
   shift.standing = !shift.standing;
+  playSound("chair");
   drawDesk(shift);
 }
 
@@ -99,6 +102,7 @@ function painDelay() {
 function nextFile() {
   const { chapter } = shift;
   shift.file = createFile(chapter.rules);
+  playSound("paper");
   if (chapter.kira === "learning") {
     const right = brokenRule(shift.file, chapter.rules) < 0;
     shift.file.suggestion = Math.random() < kiraAccuracy() ? right : !right;
@@ -120,6 +124,7 @@ function updatePain(dt) {
   shift.pain = Math.min(c.max, Math.max(0, shift.pain + change * dt));
   if (shift.pain >= c.max) {
     shift.locked = c.lockTime;
+    playSound("crash");
     drawDesk(shift);
   }
 }
@@ -159,6 +164,7 @@ function endShift() {
   const last = game.chapter === CONFIG.chapters.length - 1;
   const reached = own >= chapter.quota;
   shift = null;
+  playSound("bell");
   game.savings += chapter.savings;
   game.kiraDay = Math.floor(kira);
 
@@ -256,6 +262,7 @@ function showOwnCase(before) {
 }
 
 function showOwnAnswer() {
+  playSound("stamp");
   const t = TEXTS.ownCase;
   showCard({
     heading: t.heading,

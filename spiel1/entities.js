@@ -205,8 +205,10 @@ function receiveGift(game, gift) {
     n = Math.min(n, CONFIG.carryLimit - game.bottles);
     if (!n) return addFloat(game, TEXTS.bagFull, game.player);
     game.bottles += n;
+    playSound("bottle");
   } else if (gift === "money") {
     earn(n);
+    playSound("coin");
     n = euro(n);
   } else {
     game.energy = Math.min(CONFIG.energy.max, game.energy + n);
@@ -249,7 +251,10 @@ function updateGuard(game, guard, dt) {
   guard.chasing = !guard.calm && inZone(game.player, guard.zone) && game.bottles >= (c.minBottles ?? 0) &&
     (guard.chasing || dist(guard, game.player) < c.sight);
   if (guard.chasing) {
-    if (!wasChasing) say(guard, pick(TEXTS.guards[guard.kind].shouts));
+    if (!wasChasing) {
+      playSound(guard.kind === "clerk" ? "hey" : "whistle");
+      say(guard, pick(TEXTS.guards[guard.kind].shouts));
+    }
     moveTowards(guard, game.player, c.chaseSpeed, dt);
     if (dist(guard, game.player) < c.catchRadius) expel(game, guard);
   } else if (moveTowards(guard, guard.patrol[guard.next], c.patrolSpeed, dt)) {
@@ -263,6 +268,7 @@ function expel(game, guard) {
   say(guard, guard.lastLine);
   guard.calm = c.escortTime + c.cooldown;
   guard.chasing = false;
+  playSound("wrong");
   Object.assign(game.player, guard.exit);
   game.action = { type: "expelled", time: 0, total: c.escortTime };
   if (c.dignity) {
@@ -347,6 +353,7 @@ function rivalTalk(game, rival) {
   if (line.gift) rival.gave = true;
   if (line.gift === "bottles") {
     game.bottles += c.giftBottles;
+    playSound("bottle");
     const message = fill(TEXTS.gifts.bottles, { n: c.giftBottles });
     addFloat(game, message, game.player);
     chatNote(message);
@@ -367,6 +374,7 @@ function updateDogWalker(game, dt) {
   if (game.dogArrival !== null && game.time >= game.dogArrival) {
     game.dogArrival = null;
     game.dogWalker = createDogWalker();
+    playSound("bark");
   }
   const owner = game.dogWalker;
   if (!owner) return;
@@ -384,6 +392,7 @@ function updateDogWalker(game, dt) {
   moveTowards(dog, { x: owner.x + 30, y: owner.y + 8 }, c.speed, dt);
   if (!owner.calm && !isHelpless(game) && dist(owner, game.player) < c.sight) {
     dog.chasing = true;
+    playSound("bark");
     say(owner, pick(TEXTS.dog.shouts));
   } else if (moveTowards(owner, owner.route[owner.next], c.ownerSpeed, dt) && ++owner.next >= owner.route.length) {
     game.dogWalker = null;
@@ -402,6 +411,7 @@ function chaseAway(game, owner) {
   const c = CONFIG.dog;
   const { player } = game;
   endChase(owner);
+  playSound("bark");
   say(owner, pick(TEXTS.dog.lines));
   changeDignity(game, -c.dignity);
   game.stats.insults++;

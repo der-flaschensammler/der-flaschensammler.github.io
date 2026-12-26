@@ -1,0 +1,19 @@
+/* Ton-Schalter neben „Alle Spiele“, für alle Spiele gleich. */
+#below { display: flex; justify-content: space-between; align-items: center; }
+#sound {
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: #e8e4da;
+  font: 17px/1.5 system-ui, "Segoe UI", sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#sound:hover { text-decoration: underline; text-underline-offset: 3px; }
+#sound:focus-visible { outline: 3px solid #f3c74f; outline-offset: 0; }
+
+/* Am Handy liegt sonst die Steuerung darüber. */
+.touch #sound { position: relative; z-index: 1; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .touch #sound { position: fixed; left: 0; top: 64px; width: 74px; padding: 8px; font-size: 14px; line-height: 1.25; text-align: left; }
+}

@@ -28,7 +28,7 @@ function createGame() {
 function createEvents() {
   return [
     ...CONFIG.throwers.map((at) => ({ at, run: () => addPerson("kind", 700, { throws: 2 }) })),
-    { at: CONFIG.dog, run: () => { game.dog = CONFIG.dogTime; addFloat(TEXTS.dogJoins, 100); } },
+    { at: CONFIG.dog, run: () => { game.dog = CONFIG.dogTime; playSound("smallBark"); addFloat(TEXTS.dogJoins, 100); } },
     { at: CONFIG.coffee, run: () => { stopSweeper(); say("driver", TEXTS.driver.coffee, "driver"); } },
     { at: CONFIG.helper, run: () => {
       stopSweeper();
@@ -104,6 +104,7 @@ function movePlayer(dt) {
   game.buffer -= dt;
   if (game.buffer > 0 && (game.grounded || game.air < coyote)) {
     game.vh = jumpPower();
+    playSound("jump");
     game.grounded = false;
     game.air = coyote;
     game.buffer = 0;
@@ -150,6 +151,8 @@ function stumble() {
   game.hits = (game.hits ?? 0) + 1;
   const lost = Math.min(lose, game.bottles);
   game.bottles -= lost;
+  playSound("crash");
+  if (lost) playSound("bottle");
   for (let i = 0; i < lost; i++) game.thrown.push({ x: game.x, h: 60, vx: -60 - i * 70, vh: 380, lost: true });
   if (lost) addFloat(`−${lost}`, 100);
   if (!game.bubble && Math.random() < 0.6) say("driver", pick(TEXTS.driver.hit), "driver");
@@ -169,6 +172,7 @@ function collect(dt) {
     if (!canGrab(b) && !fetched) continue;
     b.taken = true;
     game.bottles++;
+    playSound("bottle");
   }
   for (const b of game.thrown) {
     if (b.taken) continue;
@@ -178,12 +182,13 @@ function collect(dt) {
       b.h += b.vh * dt;
       if (b.h <= 15) { b.h = 15; b.lies = true; }
     }
-    if (!b.lost && canGrab(b)) { b.taken = true; game.bottles++; }
+    if (!b.lost && canGrab(b)) { b.taken = true; game.bottles++; playSound("bottle"); }
   }
   for (const b of course.balloons) {
     if (b.taken || Math.abs(b.x - game.x) > 34) continue;
     b.taken = true;
     game.balloon = CONFIG.balloon.time;
+    playSound("rise");
     game.vh = CONFIG.balloon.start;
     game.rising = false;
     addFloat(isTouch ? TEXTS.steer.touch : TEXTS.steer.keys, 165, 2.6);
@@ -193,6 +198,7 @@ function collect(dt) {
     if (b.hit || game.balloon <= 0 || Math.abs(b.x - game.x) > 26 || b.h < game.h || b.h > game.h + 145) continue;
     b.hit = true;
     game.balloon = 0;
+    playSound("pop");
     addFloat(TEXTS.pop, 130);
   }
   for (const m of course.machines) {
@@ -206,6 +212,7 @@ function deposit(x, h) {
   const count = game.bottles;
   if (!count) return;
   game.banked += count;
+  playSound("deposit", count);
   game.bottles = 0;
   addFloat(`+${euro(count * CONFIG.deposit)}`, 120);
   for (let i = 0; i < Math.min(count, 14); i++) game.flying.push({ from: { x: game.x, h: game.h + 40 }, to: { x, h }, age: -i * 0.05 });
@@ -234,7 +241,10 @@ function updatePeople(dt) {
   game.talkIn -= dt;
   if (game.talkIn > 0 || game.bubble || game.x > CONFIG.length - 1300) return;
   game.talkIn = rand(...CONFIG.talkEvery);
-  if (game.gap < 140) return say("driver", pick(TEXTS.driver.close), "driver");
+  if (game.gap < 140) {
+    playSound("horn");
+    return say("driver", pick(TEXTS.driver.close), "driver");
+  }
   if (!game.lines.length) game.lines = shuffle(TEXTS.lines);
   const { role, text, tone } = game.lines.pop();
   // Jogger überholen, alle anderen stehen am Rand
@@ -254,6 +264,8 @@ function updateSweeper(dt) {
 function finish(state) {
   game.state = state;
   game.endTime = CONFIG.endTime;
+  if (state === "caught") playSound("sweep");
+  playSound(state === "won" ? "won" : "lost");
   if (state === "won") deposit(CONFIG.length + 250, 90);
   game.h = state === "won" ? game.h : 0;
   say("driver", TEXTS.driver[state], "driver");
