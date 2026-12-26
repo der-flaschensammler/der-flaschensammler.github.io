@@ -64,7 +64,7 @@ Ein Bildschirm mit vier Zonen:
 | Suchdauer | 1,0 s (bei niedriger Würde bis 2,5 s) |
 | Nachfüllen eines Mülleimers | nach 20–40 Sekunden |
 | Startgeld | 3,20 € |
-| Miete am Ende von Tag 5 | 45 € |
+| Miete am Ende von Tag 5 | 40 € |
 | Essen / Medikamente | 2,50 € / 4,00 € |
 | Energie | 100, −1 pro Sekunde Gehen |
 | Würde | 100, −8 pro abwertendem Spruch |
@@ -93,7 +93,7 @@ Jeder Meilenstein ist ein eigener Prompt beim Vibecoden. Nach jedem Schritt test
 
 ### 3. Tagesablauf
 - Zustände Morgen → Sammeln → Abend über 5 Tage
-- Morgen: Textkarte mit Lage und Ziel („Freitag ist die Miete fällig: 45 €“)
+- Morgen: Textkarte mit Lage und Ziel („Freitag ist die Miete fällig: 40 €“)
 - Abend: Entscheidungsdialog mit Optionen, die sich nie alle ausgehen:
   - Essen (2,50 €) – sonst startet der nächste Tag mit weniger Energie
   - Medikamente gegen Rückenschmerzen (4 €) – sonst langsamer
@@ -139,7 +139,7 @@ Freundliche Momente:
   > 5 Tage. 31 km gelaufen. 247 Mülleimer durchsucht. 38,75 € verdient.
   > Das sind 1,29 € pro Stunde.
   > Wie oft dich jemand angesprochen hat, ohne dich zu beleidigen: 2
-  > Die Miete war 45 €.
+  > Die Miete war 40 €.
 
 - Umrechnung: 1 Spieltag (120 s) entspricht 6 Stunden echter Arbeit
 - Button „Nochmal spielen“

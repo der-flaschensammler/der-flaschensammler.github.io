@@ -8,7 +8,7 @@ Kleine sozialkritische Browserspiele über Pfand, Miete und Würde. Die Kritik s
 
 ![Spielfeld mit Bahnhof, Park, Wohnstraße und Supermarkt](spiel1/screenshot.png)
 
-Fünf Tage lang Flaschen sammeln, am Freitag sind 45 € Miete fällig. Jeden Abend entscheidest du, worauf du verzichtest. Passanten, Polizist, Sicherheitsdienst und eine Supermarkt-Mitarbeiterin machen es dir schwer, ein paar Leute helfen.
+Fünf Tage lang Flaschen sammeln, am Freitag sind 40 € Miete fällig. Jeden Abend entscheidest du, worauf du verzichtest. Passanten, Polizist, Sicherheitsdienst und eine Supermarkt-Mitarbeiterin machen es dir schwer, ein paar Leute helfen.
 
 Dauer: etwa 7 Minuten
 

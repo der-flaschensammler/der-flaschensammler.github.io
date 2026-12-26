@@ -10,7 +10,7 @@ const CONFIG = {
 
   startMoney: 3.20,
   deposit: 0.25,               // Pfand pro Flasche/Dose
-  rent: 45,
+  rent: 40,
   foodPrice: 2.50,
   medsPrice: 4.00,
   carryLimit: 16,
