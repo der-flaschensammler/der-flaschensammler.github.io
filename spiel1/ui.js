@@ -3,7 +3,7 @@
 let textScale = 1;
 function updateTextScale() {
   const { below, textScale: big } = CONFIG.smallScreen;
-  textScale = document.getElementById("game").clientWidth < below ? big : 1;
+  textScale = PHONE || document.getElementById("game").clientWidth < below ? big : 1;
 }
 window.addEventListener("resize", updateTextScale);
 updateTextScale();
@@ -335,8 +335,11 @@ function drawBubble(ctx, who) {
   // Über der eigenen, größeren Figur ist mehr Abstand nötig, mit Tastenhinweis noch etwas mehr.
   const isPlayer = who.role === "player";
   const gap = isPlayer ? playerHeadroom() - 4 + (currentKeyHint() ? 24 * textScale : 0) : 40;
-  const above = who.y - gap - h > CONFIG.field.hudHeight;
-  const y = above ? who.y - gap - h : who.y + (isPlayer ? 32 * CONFIG.look.player * figureSize() : 32);
+  const top = cameraY + CONFIG.field.hudHeight;
+  const above = who.y - gap - h > top;
+  const wanted = above ? who.y - gap - h : who.y + (isPlayer ? 32 * CONFIG.look.player * figureSize() : 32);
+  // Wer knapp außerhalb des Ausschnitts redet, ist trotzdem zu lesen.
+  const y = clamp(wanted, top + 4, cameraY + CONFIG.viewHeight - h - 4);
   const edge = above ? y + h : y;
   ctx.fillStyle = "#fffdf6";
   ctx.fillRect(x, y, w, h);

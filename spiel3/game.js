@@ -1,10 +1,11 @@
 // Ablauf, Bewegung und Eingabe. Alles passiert durch Hingehen, es gibt keine Aktionstaste.
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
-const pixelRatio = window.devicePixelRatio || 1;
+const pixelRatio = screenDensity();
 canvas.width = CONFIG.field.width * pixelRatio;
 canvas.height = CONFIG.field.height * pixelRatio;
 ctx.scale(pixelRatio, pixelRatio);
+fitField(canvas, CONFIG.field.width, CONFIG.field.height);
 
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
@@ -408,6 +409,7 @@ function update(dt) {
 }
 
 function startGame() {
+  if (reloadIfTurned()) return;
   game = createGame();
   game.state = "play";
   clearChat();

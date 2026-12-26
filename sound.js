@@ -3,7 +3,7 @@
 const playSound = (() => {
   const STORAGE_KEY = "flaschensammler-ton";
   const VOLUME = 0.5;
-  const LABELS = { on: "🔊 Ton an", off: "🔇 Ton aus" };
+  const LABELS = { on: ["🔊", " Ton an"], off: ["🔇", " Ton aus"] };
 
   let context = null;
   let master = null;
@@ -162,7 +162,10 @@ const playSound = (() => {
   button.title = "Taste M";
 
   function showState() {
-    button.textContent = muted ? LABELS.off : LABELS.on;
+    const [icon, text] = muted ? LABELS.off : LABELS.on;
+    const symbol = document.createElement("span"); // am Handy im Querformat bleibt nur das Symbol
+    symbol.textContent = icon;
+    button.replaceChildren(symbol, text);
   }
 
   function toggle() {

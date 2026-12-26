@@ -35,11 +35,12 @@ function drawRoom(ctx) {
   box(ctx, "#cfd8c6", 0, 0, width, height);
   // Fliesen
   ctx.fillStyle = "#c5cfbb";
-  for (let y = 0; y < 6; y++) for (let x = 0; x < 12; x++) if ((x + y) % 2) ctx.fillRect(x * 80, 230 + y * 80, 80, 80);
+  for (let y = 0; y < 6; y++) for (let x = 0; x < width / 80; x++) if ((x + y) % 2) ctx.fillRect(x * 80, 230 + y * 80, 80, 80);
   box(ctx, "#8fa08a", 0, HUD_HEIGHT, width, 175);
   box(ctx, "#71826d", 0, 226, width, 8);
-  // Pflanzen
-  for (const x of [325, 635]) {
+  // Pflanzen zwischen den Schaltern
+  const [a, b, c] = CONFIG.counters;
+  for (const x of [(a.x + b.x) / 2, (b.x + c.x) / 2]) {
     box(ctx, "#a8552f", x - 14, 196, 28, 32, 4);
     for (const [dx, dy] of [[-13, 0], [13, 0], [0, -16]]) oval(ctx, "#3f7d4b", x + dx, 182 + dy, 15, 19);
   }
@@ -121,8 +122,9 @@ function drawHud(ctx, game) {
   const part = Math.min(1, game.time / CONFIG.dayLength);
   const urgent = part > 0.75;
   drawText(ctx, clockTime(game), 345, 30, 32, urgent ? "#ff9a80" : "#f1ecdf");
-  box(ctx, "#5a564c", 400, 18, 540, 20, 10);
-  if (part < 1) box(ctx, urgent ? "#d9573f" : "#f3c74f", 400, 18, Math.max(20, 540 * (1 - part)), 20, 10);
+  const bar = width - 420;
+  box(ctx, "#5a564c", 400, 18, bar, 20, 10);
+  if (part < 1) box(ctx, urgent ? "#d9573f" : "#f3c74f", 400, 18, Math.max(20, bar * (1 - part)), 20, 10);
 }
 
 function drawHelperDesk(ctx, game) {
@@ -202,7 +204,7 @@ SHIFTS.sort((a, b) => Math.hypot(a.dx, a.dy * 4) - Math.hypot(b.dx, b.dy * 4));
 // Sucht den nächsten freien Platz und macht die Blase kleiner, wenn es sonst eng wird.
 function findPlace(ctx, f, taken, reach) {
   const t = CONFIG.text;
-  const sizes = canvas.clientWidth < t.smallScreen.below ? t.smallScreen : t;
+  const sizes = PHONE || canvas.clientWidth < t.smallScreen.below ? t.smallScreen : t;
   for (const factor of t.shrink) {
     const bubble = measureBubble(ctx, f.text, sizes[TONES[f.tone].size] * factor);
     const fit = (x, y) => ({
@@ -276,7 +278,7 @@ function drawGame(ctx, game, now) {
   drawRoom(ctx);
   CONFIG.counters.forEach((c, i) => drawCounter(ctx, c, game.counters[i], i, game));
   drawHelperDesk(ctx, game);
-  for (let x = 120; x <= 660; x += 90) drawSeat(ctx, x, 578);
+  for (let x = 120; x <= 660; x += 90) drawSeat(ctx, x, CONFIG.seats[0].y - 7);
   for (const b of game.bottleSpots) {
     ctx.save();
     ctx.translate(b.x, b.y);

@@ -1,10 +1,11 @@
 // Ablauf, Bewegung und Eingabe.
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
-const pixelRatio = window.devicePixelRatio || 1;
+const pixelRatio = screenDensity();
 canvas.width = CONFIG.field.width * pixelRatio;
 canvas.height = CONFIG.field.height * pixelRatio;
 ctx.scale(pixelRatio, pixelRatio);
+fitField(canvas, CONFIG.field.width, CONFIG.field.height);
 
 let game = createGame();
 
@@ -27,7 +28,7 @@ function createGame() {
 // Einmalige Ereignisse entlang der Strecke
 function createEvents() {
   return [
-    ...CONFIG.throwers.map((at) => ({ at, run: () => addPerson("kind", 700, { throws: 2 }) })),
+    ...CONFIG.throwers.map((at) => ({ at, run: () => addPerson("kind", Math.max(700, CONFIG.field.width - CONFIG.playerX + 40), { throws: 2 }) })),
     { at: CONFIG.dog, run: () => { game.dog = CONFIG.dogTime; playSound("smallBark"); addFloat(TEXTS.dogJoins, 100); } },
     { at: CONFIG.coffee, run: () => { stopSweeper(); say("driver", TEXTS.driver.coffee, "driver"); } },
     { at: CONFIG.helper, run: () => {
@@ -343,6 +344,7 @@ function showCard({ heading, lines, button }) {
 }
 
 function startGame() {
+  if (reloadIfTurned()) return;
   game = createGame();
   game.state = "run";
   overlay.hidden = true;

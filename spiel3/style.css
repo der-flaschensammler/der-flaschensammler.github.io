@@ -53,9 +53,3 @@ body {
 @media (orientation: portrait) {
   .touch { align-content: start; }
 }
-@media (orientation: landscape) and (max-height: 500px) {
-  .touch #frame { width: min(100vw, 150vh); width: min(100vw, 150dvh); }
-  .touch #back { position: fixed; left: 0; top: 0; width: 74px; padding: 8px; font-size: 14px; line-height: 1.25; }
-  .card { padding: 12px 24px; }
-  .card h1 { font-size: 26px; }
-}

@@ -73,6 +73,10 @@ Dauer: etwa 2 bis 3 Minuten
 
 Alle Spiele haben Geräusche. Mit dem Knopf unter dem Spielfeld oder der Taste M schaltet man sie aus und ein. Die Wahl gilt für alle Spiele und bleibt gespeichert.
 
+## Am Handy
+
+Alle Spiele laufen am Handy, am besten im Querformat. Dort sind Spielfeld, Schrift und Knöpfe größer. In Spiel 1 fährt der Ausschnitt mit der Figur mit. Wo der Browser es kann, gibt es einen Knopf für Vollbild. Am Handy geht man, indem man einen Finger auflegt und zieht.
+
 ## Starten
 
 `index.html` im Browser öffnen. Es gibt keine Abhängigkeiten und keinen Build-Schritt.
@@ -94,11 +98,12 @@ spiel4/                 Nach dem Stadtfest (Canvas)
 spiel5/                 Kunst oder weg? (Canvas)
 beschreibung.css        Beschreibung unter den Spielen
 sound.js, sound.css     Geräusche und Ton-Schalter
+handy.js, handy.css     Handy im Querformat
 ```
 
-Jedes Spiel ist eigenständig, nur `beschreibung.css`, `sound.js` und `sound.css` sind gemeinsam. Die Geräusche erzeugt `sound.js` direkt im Browser, es gibt keine Tondateien. In allen gilt:
+Jedes Spiel ist eigenständig, nur `beschreibung.css`, `sound.*` und `handy.*` sind gemeinsam. Die Geräusche erzeugt `sound.js` direkt im Browser, es gibt keine Tondateien. In allen gilt:
 
-- `config.js` enthält die Zahlen fürs Balancing.
+- `config.js` enthält die Zahlen fürs Balancing, unten bei `PHONE` die Maße fürs Querformat am Handy.
 - `texts.js` enthält die Texte.
 - `game.js` steuert den Ablauf, in Spiel 1 und 2 übernimmt `ui.js` die Anzeige.
 - `BESCHREIBUNG.txt` enthält den Text, der am Computer unter dem Spiel steht.

@@ -9,6 +9,12 @@ function write(c, text, x, y, size, { color = "#26241f", align = "left", weight 
   c.fillText(text, x, y);
 }
 
+// Verkleinert die Schrift, bis der Text in width passt.
+function writeFit(c, text, x, y, size, width) {
+  do c.font = `600 ${size}px system-ui, "Segoe UI", sans-serif`; while (c.measureText(text).width > width && --size > 10);
+  write(c, text, x, y, size);
+}
+
 function drawGame(c, g) {
   const r = rate(g);
   const showing = !["title", "build"].includes(g.state);
@@ -85,7 +91,7 @@ function drawHud(c, g, r, showing) {
   if (showing) {
     write(c, `„${g.title}“`, 24, y, 21, white);
     write(c, `${TEXTS.hud.value}: ${euro(g.doubled ? r.price : r.value)}`, 560, y, 24, { ...white, align: "center" });
-    write(c, TEXTS.skip, W - 24, y, 16, { color: "#c9c3d6", align: "right" });
+    write(c, TEXTS.skip, W - 24, y, PHONE ? 22 : 16, { color: "#c9c3d6", align: "right" });
     return;
   }
   write(c, `${TEXTS.hud.value}: ${euro(r.value)}`, 24, y, 24, white);
@@ -95,25 +101,26 @@ function drawHud(c, g, r, showing) {
   box(c, "#565169", 240, y - 8, 346, 16, 8);
   const part = clamp(r.value / top, 0, 1);
   if (part > 0) box(c, r.complete ? "#5fc24f" : "#ffd23f", 240, y - 8, Math.max(16, 346 * part), 16, 8);
-  write(c, TEXTS.crate, CONFIG.crate.x + 156, y, 20, { ...white, align: "center" });
+  write(c, TEXTS.crate, CONFIG.crate.x + (CONFIG.crate.cols * CONFIG.crate.cell) / 2, y, PHONE ? 24 : 20, { ...white, align: "center" });
 }
 
 // Auftrag: Thema und drei Wünsche mit Haken
 function drawOrder(c, g, r) {
   const x = 20;
   const y = 60;
-  box(c, "rgba(60,40,30,.2)", x + 3, y + 4, 580, 90, 5);
-  box(c, "#fff6b8", x, y, 580, 90, 5);
-  write(c, `${TEXTS.hud.order}: ${TEXTS.themes[g.themeId].name}`, x + 16, y + 23, 21, { weight: 700 });
+  const width = F.w + 28;
+  box(c, "rgba(60,40,30,.2)", x + 3, y + 4, width, 90, 5);
+  box(c, "#fff6b8", x, y, width, 90, 5);
+  write(c, `${TEXTS.hud.order}: ${TEXTS.themes[g.themeId].name}`, x + 16, y + 23, PHONE ? 25 : 21, { weight: 700 });
   if (g.cleaner) {
     // Hier steht die Antwort auf die Frage der Reinigungskraft
     c.strokeStyle = "#b52a17";
     c.lineWidth = 3 + Math.sin(g.time * 6);
-    c.strokeRect(x, y, 580, 90);
+    c.strokeRect(x, y, width, 90);
   }
   let left = x + 14;
   r.goals.forEach((goal, i) => {
-    const w = i < 2 ? 150 : 248;
+    const w = PHONE ? (i < 2 ? 168 : 242) : i < 2 ? 150 : 248;
     box(c, goal.done ? "#cdeec4" : "#fffdf0", left, y + 42, w, 38, 6);
     if (goal.done) {
       c.strokeStyle = "#1f7a3a";
@@ -128,8 +135,8 @@ function drawOrder(c, g, r) {
     } else {
       write(c, "?", left + 20, y + 62, 25, { color: "#b4541a", align: "center", weight: 800 });
     }
-    if (goal.need > 1) write(c, `${goal.text} ${goal.have}/${goal.need}`, left + 38, y + 62, 17);
-    else write(c, goal.text, left + 34, y + 62, 14);
+    if (goal.need > 1) writeFit(c, `${goal.text} ${goal.have}/${goal.need}`, left + 38, y + 62, PHONE ? 22 : 17, w - 44);
+    else writeFit(c, goal.text, left + 34, y + 62, PHONE ? 22 : 14, w - 40);
     left += w + 6;
   });
 }
@@ -155,14 +162,14 @@ function drawCrate(c, g) {
 function button(c, { x, y, w, h }, text, color, pulse = 0) {
   if (pulse) box(c, "rgba(255,255,255,.75)", x - 3 - pulse * 3, y - 3 - pulse * 3, w + 6 + pulse * 6, h + 6 + pulse * 6, 11);
   box(c, color, x, y, w, h, 7);
-  write(c, text, x + w / 2, y + h / 2 + 1, 20, { color: "#fff", align: "center", weight: 700 });
+  write(c, text, x + w / 2, y + h / 2 + 1, PHONE ? 26 : 20, { color: "#fff", align: "center", weight: 700 });
 }
 
 function drawButton(c, g, r) {
   const beat = 0.5 + Math.sin(g.time * 5) * 0.5;
   if (g.cleaner) {
     const { keep, remove } = answerButtons();
-    write(c, TEXTS.cleaner.question, CONFIG.button.x + CONFIG.button.w / 2, CONFIG.button.y + 3, 18, { align: "center", weight: 700 });
+    write(c, TEXTS.cleaner.question, CONFIG.button.x + CONFIG.button.w / 2, CONFIG.button.y + 3, PHONE ? 22 : 18, { align: "center", weight: 700 });
     button(c, keep, TEXTS.keep, "#1f7a3a", beat);
     button(c, remove, TEXTS.remove, "#b52a17", beat);
     return;
@@ -175,7 +182,7 @@ function drawButton(c, g, r) {
 
 // Unten: du, die Galeristin oder die Reinigungskraft, daneben die Sprechblase
 function drawStaff(c, g) {
-  const feet = 632;
+  const feet = H - 8;
   const size = 1.15;
   const { cleaner, bubble } = g;
   const showCleaner = cleaner || bubble?.role === "cleaner";
@@ -190,7 +197,7 @@ function drawStaff(c, g) {
     drawFigure(c, LOOKS.player, 40, feet - 23 * size, {}, size);
     drawFigure(c, LOOKS.owner, 88, feet - 23 * size, {}, size);
   }
-  if (bubble) speech(c, bubble.text, showCleaner ? 128 : 120, 574, showCleaner);
+  if (bubble) speech(c, bubble.text, showCleaner ? 128 : 120, H - 66);
   if (cleaner) {
     const at = itemPosition(cleaner.item);
     const r = ITEMS[cleaner.item.kind].r * CONFIG.itemSize.art + 8 + Math.sin(g.time * 6) * 4;
@@ -205,6 +212,7 @@ function drawStaff(c, g) {
 }
 
 function speech(c, text, x, y) {
+  if (PHONE) return speechLines(c, text, x);
   let size = 18;
   c.font = `500 ${size}px system-ui, "Segoe UI", sans-serif`;
   const room = 590 - x - 28;
@@ -213,6 +221,28 @@ function speech(c, text, x, y) {
   shape(c, "#fffdf6", () => { c.moveTo(x + 2, y + 12); c.lineTo(x - 13, y + 22); c.lineTo(x + 2, y + 30); });
   box(c, "#fffdf6", x, y, w, 42, 9);
   write(c, text, x + 14, y + 22, size, { weight: 500 });
+}
+
+// Am Handy größer und bei Bedarf in zwei Zeilen
+function speechLines(c, text, x) {
+  const room = F.x + F.w + 10 - x - 28;
+  let size = 23;
+  let lines;
+  do {
+    c.font = `500 ${size}px system-ui, "Segoe UI", sans-serif`;
+    lines = [""];
+    for (const word of text.split(" ")) {
+      const longer = `${lines.at(-1)} ${word}`.trim();
+      if (c.measureText(longer).width > room) lines.push(word);
+      else lines[lines.length - 1] = longer;
+    }
+  } while (lines.length > 2 && --size > 14);
+  const w = Math.max(...lines.map((line) => c.measureText(line).width)) + 28;
+  const h = lines.length * size * 1.2 + 10;
+  const middle = H - 34;
+  shape(c, "#fffdf6", () => { c.moveTo(x + 2, middle - 9); c.lineTo(x - 13, middle + 1); c.lineTo(x + 2, middle + 9); });
+  box(c, "#fffdf6", x, middle - h / 2, w, h, 9);
+  lines.forEach((line, i) => write(c, line, x + 14, middle + 1 + (i - (lines.length - 1) / 2) * size * 1.2, size, { weight: 500 }));
 }
 
 // Bis zum ersten aufgehängten Ding zeigt eine Hand, wie es geht.
@@ -241,7 +271,7 @@ function drawHand(c, x, y) {
 }
 
 // ---------- Vernissage ----------
-const VISITORS = [["critic", 250], ["collector", 375], ["guest", 640], ["lady", 765], ["owner", 880], ["player", 120], ["cleaner", 50], ["passerby", 465], ["passerbyWoman", 550]];
+const VISITORS = [["critic", 250], ["collector", 375], ["guest", 640], ["lady", 765], ["owner", 880], ["player", 120], ["cleaner", 50], ["passerby", 465], ["passerbyWoman", 550]].map(([role, x]) => [role, (x * W) / 960]);
 
 const guestSpot = ({ thing }) => CONFIG.frame.x + CONFIG.showShift + thing.x - 34;
 
@@ -251,7 +281,7 @@ function drawThrow(c, g) {
   const { thing, time, role } = g.guest;
   const { walk, throwAt, landAt } = CONFIG.guests;
   const home = VISITORS.find(([who]) => who === role)[1];
-  const hand = { x: home + (guestSpot(g.guest) - home) * Math.min(time / walk, 1) + 34, y: 575 };
+  const hand = { x: home + (guestSpot(g.guest) - home) * Math.min(time / walk, 1) + 34, y: H - 65 };
   const to = { x: CONFIG.frame.x + CONFIG.showShift + thing.x, y: CONFIG.frame.y + thing.y };
   const t = clamp((time - throwAt) / (landAt - throwAt), 0, 1);
   const stands = thing.kind === "glass";           // wird hingestellt, nicht geworfen
@@ -261,7 +291,7 @@ function drawThrow(c, g) {
 
 function drawShow(c, g, r) {
   const { bubble } = g;
-  const feet = 634;
+  const feet = H - 6;
   const arrive = (1 - Math.min(1, g.shift)) * 300;
   VISITORS.forEach(([role, home], i) => {
     // Wer etwas ins Bild legt, geht hin und danach wieder zurück
@@ -307,11 +337,11 @@ function drawShow(c, g, r) {
   }
   if (g.state === "auction" || g.state === "sold") {
     const sold = g.state === "sold";
-    const y = g.doubled && !sold ? 330 : 105;
+    const y = g.doubled && !sold ? H * 0.52 : 105;
     // Kurzes Aufploppen bei jedem neuen Gebot
     const beat = g.doubled ? 1 : 1 + clamp(0.16 - (CONFIG.bidTime - g.wait) * 0.6, 0, 0.16);
     c.save();
-    c.translate(W / 2, sold ? 340 : y);
+    c.translate(W / 2, sold ? H * 0.53 : y);
     c.scale(sold ? 1.35 : beat, sold ? 1.35 : beat);
     if (sold) c.rotate(-0.06);
     const w = sold ? 400 : 300;

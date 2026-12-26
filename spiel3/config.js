@@ -89,3 +89,16 @@ const CONFIG = {
   floatTime: { min: 1.5, base: 1, perLetter: 0.05 }, // lange Sätze bleiben länger stehen
   touch: { deadZone: 10, radius: 46 },
 };
+
+// Handy im Querformat: Der Raum ist breiter und weniger tief, dadurch wird alles größer.
+if (PHONE) {
+  CONFIG.field = { width: 1074, height: 520 };
+  CONFIG.walk = { left: 40, right: 1034, top: 250, bottom: 405 };
+  CONFIG.start = { x: 537, y: 370 };
+  CONFIG.spots = [[270, 340], [800, 330], [290, 400], [720, 395], [380, 360], [690, 345], [60, 380], [440, 320], [640, 320]];
+  [190, 537, 884].forEach((x, i) => { CONFIG.counters[i].x = x; });
+  CONFIG.helper.home = { x: 964, y: 380 };
+  CONFIG.seats = CONFIG.seats.map(({ x }) => ({ x, y: 468 }));
+  CONFIG.text.area.bottom = 415;
+  Object.assign(CONFIG.text.smallScreen, { office: 27, helper: 24, murmur: 23 });
+}

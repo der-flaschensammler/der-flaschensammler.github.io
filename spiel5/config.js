@@ -49,6 +49,19 @@ const CONFIG = {
   critiqueRemarks: 3,          // so viele Beobachtungen hat eine Expertenkritik
 };
 
+// Handy im Querformat: Bild und Kiste sind breiter und flacher, Schrift und Fächer größer.
+if (PHONE) {
+  Object.assign(CONFIG, {
+    field: { width: 1115, height: 540 },
+    frame: { x: 34, y: 165, w: 590, h: 290 },
+    showShift: 228,
+    crate: { x: 660, y: 62, cols: 5, rows: 4, cell: 88, height: 90 },
+    button: { x: 660, y: 452, w: 440, h: 72 },
+    floor: 470,
+    clickDistance: 18,         // Finger wackeln mehr als eine Maus
+  });
+}
+
 const COLORS = {
   blue: ["#2f7fd0", "#1c5596", "#8cc4f5"],
   green: ["#3a9a4c", "#22662f", "#9ad79f"],

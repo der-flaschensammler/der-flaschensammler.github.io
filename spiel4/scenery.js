@@ -1,7 +1,7 @@
 // Zeichnet alles: Morgenhimmel, Stadt, Festmeile, Hindernisse, Kehrmaschine und Anzeige.
 const { width: W, height: H } = CONFIG.field;
 const GROUND = CONFIG.ground;
-const smallScreen = () => canvas.clientWidth < 700;
+const smallScreen = () => PHONE || canvas.clientWidth < 700;
 const textFont = (size, weight = 600) => `${weight} ${size * (smallScreen() ? 1.5 : 1)}px system-ui, sans-serif`;
 
 const mix = (a, b, t) => {
@@ -19,6 +19,8 @@ function drawGame(c, g) {
   const camera = g.x - CONFIG.playerX;
   const sx = (x) => x - camera;
   const seen = (x, w = 0) => sx(x) < W + 80 && sx(x) + w > -80;
+  c.save();
+  c.translate(0, -CONFIG.viewTop);
   drawSky(c, light);
   drawCity(c, camera, light);
   drawStreet(c, camera, light);
@@ -43,6 +45,7 @@ function drawGame(c, g) {
   }
   if (g.state === "caught") drawFoam(c, g);
   drawFloats(c, g);
+  c.restore();
   drawSpeech(c, g, sx);
   drawHud(c, g);
 }
@@ -105,7 +108,7 @@ function drawCity(c, camera, t) {
 function drawStreet(c, camera, t) {
   box(c, dawn(["#a58f9b", "#dcc0a0", "#ecd9b4"], t), 0, 478, W, 50);
   box(c, "rgba(255,255,255,.55)", 0, 524, W, 5);
-  box(c, dawn(["#6d6b83", "#9a8f94", "#a9a39f"], t), 0, 529, W, H - 529);
+  box(c, dawn(["#6d6b83", "#9a8f94", "#a9a39f"], t), 0, 529, W, H + CONFIG.viewTop - 529);
   repeat(camera, 1, 120, (x) => box(c, "rgba(255,255,255,.4)", x, 604, 62, 6, 2));
   // Konfetti und Papierl
   repeat(camera, 1, 37, (x, i) => {
@@ -223,6 +226,8 @@ function drawObstacle(c, x, o) {
     c.rotate(Math.PI / 2);
     c.fillStyle = "#fff";
     c.font = "700 20px system-ui, sans-serif";
+    c.textAlign = "left";
+    c.textBaseline = "middle";
     c.fillText("z z", -20, -34);
   }
   c.restore();
@@ -327,7 +332,7 @@ function drawFoam(c, g) {
 function drawFloats(c, g) {
   g.floats.forEach((f) => {
     c.globalAlpha = Math.min(1, (f.time - f.age) * 3);
-    label(c, f.text, CONFIG.playerX + 20, Math.max(smallScreen() ? 176 : 150, GROUND - g.h - f.h - 12 - (f.age / f.time) * 48), f.text.startsWith("+") ? "#9bf08a" : "#fff8e6");
+    label(c, f.text, CONFIG.playerX + 20, Math.max(CONFIG.viewTop + (smallScreen() ? 176 : 150), GROUND - g.h - f.h - 12 - (f.age / f.time) * 48), f.text.startsWith("+") ? "#9bf08a" : "#fff8e6");
   });
   c.globalAlpha = 1;
 }
@@ -368,7 +373,7 @@ function drawHud(c, g) {
   c.fillText(`💶 ${names[1]}${money()}`, 292, y);
   // Weg bis zum Würstelstand
   const left = 560;
-  const width = 340;
+  const width = W - left - 60;
   const part = clamp(g.x / CONFIG.length, 0, 1);
   box(c, "#565169", left, y - 5, width, 10, 5);
   box(c, "#ffd23f", left, y - 5, Math.max(10, width * part), 10, 5);

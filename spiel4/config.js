@@ -66,4 +66,11 @@ const CONFIG = {
   tableHeight: 66,
   roofHeight: 150,
   look: { player: 1.45, person: 1.3, outline: 3, bottle: 1.5 },
+  viewTop: 0,                  // so viel Himmel wird oben abgeschnitten
 };
+
+// Handy im Querformat: weniger Himmel, dafür größer und mit mehr Sicht nach vorne.
+if (PHONE) {
+  CONFIG.field = { width: 1115, height: 540 };
+  CONFIG.viewTop = 78;
+}

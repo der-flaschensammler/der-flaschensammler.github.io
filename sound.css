@@ -14,6 +14,3 @@
 
 /* Am Handy liegt sonst die Steuerung darüber. */
 .touch #sound { position: relative; z-index: 1; }
-@media (orientation: landscape) and (max-height: 500px) {
-  .touch #sound { position: fixed; left: 0; top: 64px; width: 74px; padding: 8px; font-size: 14px; line-height: 1.25; text-align: left; }
-}

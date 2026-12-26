@@ -1,0 +1,68 @@
+/* Handy im Querformat, für alle Spiele gleich. Gleiche Bedingung wie in handy.js. */
+#full, #turn { display: none; }
+
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { --strip: 48px; min-height: 100dvh; padding-left: var(--strip); }
+  body.touch { height: 100dvh; min-height: 0; overflow: hidden; }
+
+  /* Schmale Leiste mit Symbolen statt Text */
+  #below { position: fixed; left: 0; top: 0; z-index: 3; width: var(--strip); flex-direction: column; }
+  #below #back, #below #sound, #below #full {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #e8e4da;
+    font-size: 0;
+    text-decoration: none;
+    touch-action: manipulation;
+  }
+  #below #back::before { content: "←"; font-size: 26px; line-height: 1; }
+  #below #sound span { font-size: 22px; line-height: 1; }
+  #below #full { font-size: 26px; }
+
+  .touch #frame { width: min(100vw - var(--strip), 100dvh * var(--ratio)); }
+
+  /* Spiel 1: Die Leiste liegt rechts, über dem Knopf zum Suchen */
+  body:has(#act) { --strip: 96px; padding: 0 var(--strip) 0 0; }
+  body:has(#act) #below { left: auto; right: 0; flex-flow: row wrap; }
+  #act { right: 3px; bottom: 14px; width: 90px; height: 90px; }
+
+  /* Karten: kompakt, der Knopf bleibt immer sichtbar */
+  .touch #overlay { padding: 8px 56px; }
+  body:has(#act) #overlay { padding: 8px 104px 8px 8px; }
+  .touch .card, .touch .card.wide { width: min(640px, 100%); padding: 12px 20px; font-size: 16px; line-height: 1.4; }
+  .touch .card h1 { margin: 0 0 6px; font-size: 21px; }
+  .touch .card p { margin: 0 0 6px; }
+  .touch .card button { min-height: 44px; margin-top: 0; }
+  .touch .card > button:last-child, .touch .card > .actions {
+    position: sticky;
+    bottom: -2px;
+    margin-top: 12px;
+    box-shadow: 0 0 0 8px #f1ecdf;
+  }
+  .touch .card > .actions { background: #f1ecdf; }
+}
+
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 600px) {
+  body:has(#overlay:not([hidden])) #turn {
+    display: block;
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    z-index: 3;
+    width: max-content;
+    margin: 0;
+    padding: 8px 16px;
+    transform: translateX(-50%);
+    border-radius: 20px;
+    background: #f3c74f;
+    color: #26241f;
+    font: 600 15px/1.4 system-ui, "Segoe UI", sans-serif;
+    pointer-events: none;
+  }
+}

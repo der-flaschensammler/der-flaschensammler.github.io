@@ -1,10 +1,11 @@
 // Ablauf: Auftrag, Bild bauen, Vernissage, Versteigerung.
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
-const pixelRatio = Math.max(window.devicePixelRatio || 1, 1.5);
+const pixelRatio = Math.max(screenDensity(), 1.5);
 canvas.width = CONFIG.field.width * pixelRatio;
 canvas.height = CONFIG.field.height * pixelRatio;
 ctx.scale(pixelRatio, pixelRatio);
+fitField(canvas, CONFIG.field.width, CONFIG.field.height);
 
 const number = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ".");
 const euro = (n) => `${number(n)} €`;
@@ -85,8 +86,9 @@ const itemPosition = (item) => (item.art ? { x: F.x + item.x, y: F.y + item.y } 
 function itemAt(x, y) {
   const hit = (item) => {
     const at = itemPosition(item);
-    const size = item.art ? CONFIG.itemSize.art : 1.35;
-    return Math.hypot(at.x - x, at.y - y) < ITEMS[item.kind].r * size;
+    // In der Kiste zählt das ganze Fach
+    if (!item.art) return Math.abs(at.x - x) < CONFIG.crate.cell / 2 && Math.abs(at.y - y) < CONFIG.crate.height / 2;
+    return Math.hypot(at.x - x, at.y - y) < ITEMS[item.kind].r * CONFIG.itemSize.art;
   };
   // Das oberste Ding zuerst
   return game.items.filter((item) => !item.lost && hit(item)).sort((a, b) => b.art - a.art)[0] ?? null;
@@ -456,6 +458,7 @@ function saveArtwork() {
 }
 
 function startGame(themeId) {
+  if (reloadIfTurned()) return;
   game = createGame(themeId);
   game.state = "build";
   overlay.hidden = true;
@@ -474,7 +477,7 @@ const inside = ({ x, y }, b) => x > b.x && x < b.x + b.w && y > b.y && y < b.y +
 function answerButtons() {
   const { x, w } = CONFIG.button;
   const y = CONFIG.button.y + 20;     // darüber steht die Frage
-  const h = 46;
+  const h = CONFIG.button.h - 12;
   return { keep: { x, y, w: w / 2 - 5, h }, remove: { x: x + w / 2 + 5, y, w: w / 2 - 5, h } };
 }
 
@@ -495,7 +498,8 @@ canvas.addEventListener("pointerdown", (e) => {
   const item = itemAt(at.x, at.y);
   if (!item) return;
   const from = itemPosition(item);
-  game.drag = { item, ...at, dx: from.x - at.x, dy: from.y - at.y, startX: at.x, startY: at.y, moved: false };
+  const lift = e.pointerType === "touch" ? 30 : 0; // sonst verdeckt der Finger das Ding
+  game.drag = { item, ...at, dx: from.x - at.x, dy: from.y - at.y - lift, startX: at.x, startY: at.y, moved: false };
   canvas.setPointerCapture(e.pointerId);
 });
 

@@ -1,9 +1,10 @@
 // Spielschleife, Zustände, Eingabe.
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
-const scale = window.devicePixelRatio || 1;
+const scale = screenDensity();
 canvas.width = CONFIG.field.width * scale;
-canvas.height = CONFIG.field.height * scale;
+canvas.height = CONFIG.viewHeight * scale;
+fitField(canvas, CONFIG.field.width, CONFIG.viewHeight);
 ctx.scale(scale, scale);
 
 let state = "title"; // "title" | "morning" | "collect" | "evening" | "summary"
@@ -113,6 +114,7 @@ function enterTitle() {
 }
 
 function enterMorning() {
+  if (game.day === 1 && reloadIfTurned()) return;
   state = "morning";
   game.time = 0;
   game.energy = game.hungry ? CONFIG.energy.startHungry : CONFIG.energy.max;
@@ -348,7 +350,18 @@ function update(dt) {
   if (game.time >= CONFIG.dayLength) enterEvening();
 }
 
+// Oberer Rand des sichtbaren Ausschnitts. Zeigt der Bildschirm das ganze Feld, bleibt er 0.
+let cameraY = 0;
+function updateCamera(dt) {
+  const { height, hudHeight } = CONFIG.field;
+  const middle = hudHeight + (CONFIG.viewHeight - hudHeight) / 2;
+  const target = clamp(game.player.y - middle, 0, height - CONFIG.viewHeight);
+  cameraY += (target - cameraY) * (1 - Math.exp(-6 * dt));
+}
+
 function draw() {
+  ctx.save();
+  ctx.translate(0, -cameraY);
   drawScenery(ctx);
   drawBins(ctx, game);
   drawMachine(ctx, game);
@@ -360,6 +373,7 @@ function draw() {
   if (hint) drawLabel(ctx, hint, game.player.x, game.player.y - playerHeadroom());
   drawFloats(ctx, game);
   for (const who of [...game.people, ...game.guards, game.rival, game.dogWalker, game.player]) if (who) drawBubble(ctx, who);
+  ctx.restore();
   drawHud(ctx, game);
 }
 
@@ -371,6 +385,7 @@ function frame(now) {
   const dt = Math.min(Math.max(now - lastTime, 0) / 1000, CONFIG.maxFrameTime);
   lastTime = now;
   update(dt);
+  updateCamera(dt);
   updateTouch();
   draw();
   requestAnimationFrame(frame);

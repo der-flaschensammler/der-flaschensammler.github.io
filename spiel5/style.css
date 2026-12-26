@@ -51,12 +51,6 @@ body {
 @media (orientation: portrait) {
   .touch { align-content: start; }
 }
-@media (orientation: landscape) and (max-height: 500px) {
-  .touch #frame { width: min(100vw, 150vh); width: min(100vw, 150dvh); }
-  .touch #back { position: fixed; left: 0; top: 0; width: 74px; padding: 8px; font-size: 14px; line-height: 1.25; }
-  .card { padding: 12px 24px; }
-  .card h1 { font-size: 26px; }
-}
 
 /* ---------- Karten mit Bildern ---------- */
 #game { touch-action: none; }
@@ -81,3 +75,13 @@ body {
 .critique .score { font-weight: 700; }
 @keyframes appear { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .critique p { animation: none; } }
+
+/* Querformat am Handy: Bilder kleiner, damit die Karte auf den Bildschirm passt */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .touch .steps { margin: 6px 0 2px; }
+  .touch .steps canvas { width: min(100%, 140px); }
+  .touch .steps figcaption { margin-top: 2px; font-size: 14px; line-height: 1.25; }
+  .touch .card .artwork { width: 40%; margin: 0 0 6px 16px; }
+  .touch .card .stars { font-size: 24px; }
+  .touch .card .actions button { padding: 8px 14px; }
+}

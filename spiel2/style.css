@@ -133,3 +133,12 @@ button, .button { touch-action: manipulation; }
   .controls:has(.stand) { grid-template-columns: 1fr 1fr 1fr; }
   .controls .stand { grid-column: auto; }
 }
+/* Handy im Querformat: Die Leiste liegt links, der Bildschirm gehört ganz dem Büro. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  body { align-content: start; }
+  #screen { min-height: 100dvh; }
+  .controls button { min-height: 56px; }
+  .case { min-height: 206px; padding: 10px 16px; }
+  .card .actions { position: sticky; bottom: 0; background: #f1ecdf; box-shadow: 0 0 0 8px #f1ecdf; }
+  .card button { min-height: 44px; }
+}

@@ -133,8 +133,12 @@ body {
 @media (orientation: portrait) {
   .touch { align-content: start; }
 }
-/* Querformat: Spielfeld über die volle Höhe, Bedienung an den Seiten */
-@media (orientation: landscape) and (max-height: 500px) {
-  .touch #frame { width: min(100vw, 150vh); width: min(100vw, 150dvh); }
-  .touch #back { position: fixed; left: 0; top: 0; width: 74px; padding: 8px; font-size: 14px; line-height: 1.25; }
+/* Querformat: Die Abendentscheidung passt in zwei Spalten ohne Scrollen auf den Bildschirm. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .touch .card:has(.option) { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; width: 100%; padding: 10px 16px; font-size: 15px; }
+  .touch .card:has(.option) > :not(.option) { grid-column: 1 / -1; margin: 0; }
+  .touch .card .option { margin: 0; padding: 5px 10px; }
+  .touch .card .option small { font-size: 13px; line-height: 1.25; }
+  .touch .card .option.result { border: 2px solid transparent; border-top-color: #26241f; border-radius: 0; }
+  .touch .card:has(.option) > .primary { justify-self: start; margin-top: 6px; }
 }

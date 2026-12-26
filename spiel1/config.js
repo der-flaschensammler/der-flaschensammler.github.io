@@ -158,3 +158,6 @@ const CONFIG = {
   floatTime: 1.6,              // s, die eine Meldung stehen bleibt
   pixelsPerKm: 1000,           // Umrechnung der Laufstrecke für die Bilanz
 };
+
+// Handy im Querformat: volle Breite, in der Höhe ein Ausschnitt, der mit der Figur mitfährt.
+CONFIG.viewHeight = PHONE ? 500 : CONFIG.field.height;
