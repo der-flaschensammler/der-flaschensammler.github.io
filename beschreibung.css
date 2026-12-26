@@ -1,4 +1,4 @@
-/* Beschreibung unter dem Spiel, für alle Spiele gleich. Nur am Computer. */
+/* Beschreibung unter dem Spiel, für alle Spiele gleich. */
 .about {
   width: 0;               /* darf das Spielfeld nicht breiter machen … */
   min-width: 100%;        /* … füllt aber dessen Breite */
@@ -16,7 +16,7 @@
 .about summary .less, .about details[open] summary .more { display: none; }
 .about details[open] summary .less { display: inline; }
 
-/* Am Handy braucht das Spiel den ganzen Bildschirm. */
+/* Am Handy braucht das Spiel den ganzen Bildschirm, dort öffnet handy.js den Text in einem Fenster. */
 @media (pointer: coarse) {
   .about { display: none; }
 }

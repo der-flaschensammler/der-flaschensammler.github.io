@@ -1,4 +1,4 @@
-// Verlauf aller Bemerkungen mit Uhrzeit, neben dem Spielfeld (nur am Computer sichtbar).
+// Verlauf aller Bemerkungen mit Uhrzeit, neben dem Spielfeld, am Handy darunter oder im Fenster aus handy.js.
 const chatList = document.getElementById("chat-list");
 const CHAT_TONE = { police: "official", private: "mean", clerk: "mean", dog: "mean", rival: "kind", player: "own" };
 

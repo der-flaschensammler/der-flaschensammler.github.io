@@ -77,6 +77,8 @@ Alle Spiele haben Geräusche. Mit dem Knopf unter dem Spielfeld oder der Taste M
 
 Alle Spiele laufen am Handy, am besten im Querformat. Dort sind Spielfeld, Schrift und Knöpfe größer. In Spiel 1 fährt der Ausschnitt mit der Figur mit. Wo der Browser es kann, gibt es einen Knopf für Vollbild. Am Handy geht man, indem man einen Finger auflegt und zieht.
 
+Mit 💬 öffnet man, was die Leute gesagt haben, mit ℹ️ die Beschreibung. Das Spiel pausiert solange. Im Hochformat läuft der Chat auch unter dem Spielfeld mit.
+
 ## Starten
 
 `index.html` im Browser öffnen. Es gibt keine Abhängigkeiten und keinen Build-Schritt.
@@ -98,7 +100,7 @@ spiel4/                 Nach dem Stadtfest (Canvas)
 spiel5/                 Kunst oder weg? (Canvas)
 beschreibung.css        Beschreibung unter den Spielen
 sound.js, sound.css     Geräusche und Ton-Schalter
-handy.js, handy.css     Handy im Querformat
+handy.js, handy.css     Handy: Querformat, Chat und Beschreibung
 ```
 
 Jedes Spiel ist eigenständig, nur `beschreibung.css`, `sound.*` und `handy.*` sind gemeinsam. Die Geräusche erzeugt `sound.js` direkt im Browser, es gibt keine Tondateien. In allen gilt:
@@ -106,7 +108,7 @@ Jedes Spiel ist eigenständig, nur `beschreibung.css`, `sound.*` und `handy.*` s
 - `config.js` enthält die Zahlen fürs Balancing, unten bei `PHONE` die Maße fürs Querformat am Handy.
 - `texts.js` enthält die Texte.
 - `game.js` steuert den Ablauf, in Spiel 1 und 2 übernimmt `ui.js` die Anzeige.
-- `BESCHREIBUNG.txt` enthält den Text, der am Computer unter dem Spiel steht.
+- `BESCHREIBUNG.txt` enthält den Text, der am Computer unter dem Spiel steht und am Handy hinter ℹ️.
 
 Spiel 1 hat zusätzlich `map.js` (Positionen), `entities.js` (Verhalten der Figuren), `figures.js` und `scenery.js` (Grafik) sowie `chat.js` (Verlauf der Bemerkungen). Spiel 3, 4 und 5 haben eigene Fassungen von `figures.js`, `scenery.js` und `chat.js`, in Spiel 4 baut `course.js` die Strecke. In Spiel 5 zeichnet `items.js` die gesammelten Dinge, und `critique.js` schreibt die Expertenkritiken.
 

@@ -1,5 +1,90 @@
-/* Handy im Querformat, für alle Spiele gleich. Gleiche Bedingung wie in handy.js. */
-#full, #turn { display: none; }
+/* Handy, für alle Spiele gleich. */
+#full, #turn, .open-panel, .card .about-link { display: none; }
+
+/* ---------- Fenster für Chat und Beschreibung ---------- */
+#panel {
+  width: min(680px, 100vw - 24px);
+  max-width: none;
+  height: calc(100dvh - 24px);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6px;
+  background: #26282b;
+  color: #e8e4da;
+}
+#panel::backdrop { background: rgba(15, 16, 18, .8); }
+#panel > div { height: 100%; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+#panel > button {
+  position: absolute;
+  right: 6px;
+  top: 4px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #45484d;
+  color: #fff;
+  font: 20px/1 system-ui, sans-serif;
+}
+#panel > button:focus-visible { outline: 3px solid #f3c74f; }
+#panel .about { display: block; width: auto; min-width: 0; padding: 14px 20px 24px; user-select: text; -webkit-user-select: text; }
+#panel .about h2 { padding-right: 44px; }
+#panel .about summary { display: none; }
+#panel #chat { display: block; height: auto; min-height: 0; background: none; }
+#panel #chat h2 { position: sticky; top: 0; z-index: 1; padding: 13px 60px 13px 16px; }
+#panel #chat-list { overflow: visible; }
+
+@media (pointer: coarse) {
+  .open-panel {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #e8e4da;
+    font-size: 22px;
+    touch-action: manipulation;
+  }
+  .open-panel:focus-visible { outline: 3px solid #f3c74f; }
+  .touch .open-panel { position: relative; z-index: 1; }
+}
+
+/* ---------- Hochformat: Der Chat läuft unter dem Spielfeld mit ---------- */
+@media (pointer: coarse) and (orientation: portrait) {
+  body.touch {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    grid-template: auto auto minmax(0, 1fr) / 100vw;
+    place-content: stretch;
+  }
+  .touch #layout { display: contents; }
+  .touch #frame { justify-self: center; }
+  .touch #below { order: 1; }
+  .touch #layout > #chat { order: 2; display: flex; flex-direction: column; min-height: 0; background: #26282b; }
+  /* Spiel 1: unten bleibt Platz für den Knopf zum Suchen */
+  body:has(#act) #layout > #chat { margin-bottom: 124px; }
+  .card .about-link {
+    display: block;
+    margin: 0 0 4px;
+    padding: 8px 0;
+    background: none;
+    color: #8f3f10;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    border: 0;
+  }
+}
+
+/* ---------- Querformat. Gleiche Bedingung wie in handy.js ---------- */
 
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -8,7 +93,7 @@
 
   /* Schmale Leiste mit Symbolen statt Text */
   #below { position: fixed; left: 0; top: 0; z-index: 3; width: var(--strip); flex-direction: column; }
-  #below #back, #below #sound, #below #full {
+  #below #back, #below #sound, #below #full, #below .open-panel {
     display: grid;
     place-items: center;
     width: 48px;
@@ -24,6 +109,7 @@
   #below #back::before { content: "←"; font-size: 26px; line-height: 1; }
   #below #sound span { font-size: 22px; line-height: 1; }
   #below #full { font-size: 26px; }
+  #below .open-panel { font-size: 22px; }
 
   .touch #frame { width: min(100vw - var(--strip), 100dvh * var(--ratio)); }
 

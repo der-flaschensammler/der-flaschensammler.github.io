@@ -547,7 +547,7 @@ let lastTime = performance.now();
 function frame(now) {
   const dt = Math.min(Math.max(now - lastTime, 0) / 1000, CONFIG.maxFrameTime);
   lastTime = now;
-  update(dt);
+  if (!panelOpen()) update(dt);
   drawGame(ctx, game, now / 1000);
   requestAnimationFrame(frame);
 }

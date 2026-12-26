@@ -1,4 +1,4 @@
-// Verlauf aller Sprüche mit Uhrzeit, neben dem Spielfeld (nur am Computer sichtbar).
+// Verlauf aller Sprüche mit Uhrzeit, neben dem Spielfeld, am Handy darunter oder im Fenster aus handy.js.
 const chatList = document.getElementById("chat-list");
 
 function element(tag, className, text) {

@@ -1,4 +1,4 @@
-// Verlauf der Sprüche rechts neben dem Spiel, nur am Computer sichtbar.
+// Verlauf der Sprüche neben dem Spiel, am Handy darunter oder im Fenster aus handy.js.
 const chatList = document.getElementById("chat-list");
 document.getElementById("chat-title").textContent = TEXTS.chat.title;
 
