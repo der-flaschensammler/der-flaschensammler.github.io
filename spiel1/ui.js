@@ -200,7 +200,7 @@ overlay.addEventListener("keydown", (e) => {
 
 function showTitle(onDone) {
   const t = TEXTS.title;
-  const texts = isTouch ? [t.lines[0], t.touchControls] : t.lines;
+  const texts = [...(isTouch ? [t.lines[0], t.touchControls] : t.lines), t.bars];
   const lines = texts.map((line) => fill(line, { rent: euro(CONFIG.rent) }));
   showCard({ heading: t.heading, lines, button: t.button, onDone });
 }

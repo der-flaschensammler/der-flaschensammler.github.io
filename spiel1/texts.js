@@ -11,6 +11,7 @@ const TEXTS = {
       "Gehen: WASD oder Pfeiltasten.",
       "Alles andere: Leertaste. Stell dich zu einem Mülleimer und drück sie einmal, um ihn zu durchsuchen. Am Automaten beim Supermarkt gibst du damit deine Flaschen ab.",
     ],
+    bars: "Ohne Energie ⚡ gehst du langsamer, ohne Würde ❤️ suchst du länger.",
     touchControls: "Bewegen: Finger irgendwo auflegen und ziehen. Suchen und Abgeben: Knopf rechts unten.",
     button: "Montag beginnen",
   },
